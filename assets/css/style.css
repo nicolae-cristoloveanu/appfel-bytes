@@ -10,7 +10,9 @@
             --apple-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             --color-text-primary: #1d1d1f;
             --color-text-secondary: #6e6e73;
-            --color-accent-green: #58A65C;
+            --color-accent-green: #58A65C; /* Original main-site green; retain for the brand. */
+            --color-conversion-green: #34c759;
+            --color-conversion-green-hover: #28a846;
             --color-accent-red: #D93025;
             --color-accent-yellow-dark: #b45309;
             --color-accent-blue: #0071e3;
@@ -162,7 +164,7 @@
         }
 
         .conversion-modal-title .green-accent {
-            color: #34c759;
+            color: var(--color-conversion-green);
         }
 
         .navbar-toggler {
@@ -497,8 +499,8 @@
         }
 
         .btn-conversion-green {
-            background-color: #34c759;
-            border: 1px solid #34c759;
+            background-color: var(--color-conversion-green);
+            border: 1px solid var(--color-conversion-green);
             color: #ffffff;
             font-weight: 600;
             border-radius: var(--border-radius-small);
@@ -507,8 +509,8 @@
 
         .btn-conversion-green:hover,
         .btn-conversion-green:focus {
-            background-color: #28a846;
-            border-color: #28a846;
+            background-color: var(--color-conversion-green-hover);
+            border-color: var(--color-conversion-green-hover);
             color: #ffffff;
             transform: translateY(-1px);
         }
@@ -588,6 +590,32 @@
                 url("../images/conversion-imac-rear-io.jpeg");
             background-position: center;
             background-size: cover;
+        }
+
+        .conversion-feature {
+            height: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(29, 29, 31, 0.12);
+            border-radius: var(--border-radius-small);
+            background-color: rgba(255, 255, 255, 0.82);
+        }
+
+        .conversion-feature h6 {
+            margin: 0 0 0.4rem;
+            color: var(--color-text-primary);
+            font-weight: 600;
+        }
+
+        .conversion-feature p {
+            margin: 0;
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .conversion-contact {
+            color: var(--color-text-primary);
+            font-weight: 500;
         }
 
         .modal-footer {
@@ -714,9 +742,7 @@
             color-scheme: dark;
             --color-text-primary: #f5f5f7;
             --color-text-secondary: #b8b8be;
-            --color-accent-green: #72cf79;
             --color-accent-yellow-dark: #f3cb73;
-            --color-accent-blue: #69aefc;
             --color-background-main: #111214;
             --color-background-offwhite: #1b1c20;
             --color-border-subtle: #3a3b40;
@@ -833,6 +859,11 @@
             background-image:
                 linear-gradient(rgba(17, 18, 20, 0.8), rgba(17, 18, 20, 0.8)),
                 url("../images/conversion-imac-rear-io.jpeg");
+        }
+
+        :root[data-theme="dark"] .conversion-feature {
+            border-color: rgba(255, 255, 255, 0.16);
+            background-color: rgba(17, 18, 20, 0.78);
         }
 
         :root[data-theme="dark"] .modal-header,
