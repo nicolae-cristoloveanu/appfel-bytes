@@ -6,7 +6,16 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
     <title>Appfel-Bytes | OCLP iMac Update Guide</title>
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem('appfel-theme');
+            if (savedTheme === 'light' || savedTheme === 'dark') {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        })();
+    </script>
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%26%23x1F34F%3B</text></svg>">
 
@@ -44,6 +53,12 @@
                     <span class="fw-semibold">Sequoia 15.8.4</span>
                 </span>
             </div>
+
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode"
+                aria-pressed="false">
+                <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                <span class="theme-toggle-label">Dark Mode</span>
+            </button>
 
             <!-- Mobile menu toggle for side nav -->
             <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas"
@@ -212,7 +227,11 @@
                             <div class="col-lg-8 text-center">
                                 <h1 class="hero-title">Your Guide to a Modern Mac Experience</h1>
                                 <p class="hero-subtitle">Professionally upgraded iMac with OpenCore Legacy Patcher</p>
-                                <div class="mt-4">
+                                <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                                    <button type="button" class="btn btn-conversion-green btn-hero"
+                                        data-bs-toggle="modal" data-bs-target="#monitorConversionModal">
+                                        (New) iMac Monitor Conversion
+                                    </button>
                                     <button type="button" class="btn btn-primary-apple btn-hero" data-bs-toggle="modal"
                                         data-bs-target="#tahoeStatusModal">
                                         macOS Tahoe 26 Upgrade Status
@@ -1432,9 +1451,61 @@
         </div>
     </div>
 
+    <!-- New Monitor Conversion Announcement -->
+    <div class="modal fade" id="monitorConversionModal" tabindex="-1"
+        aria-labelledby="monitorConversionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title conversion-modal-title" id="monitorConversionModalLabel">
+                        <span>Appfel<span class="green-accent">-Bytes</span> 5K Monitor Conversion</span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="assets/images/conversion-imac-schematic.jpeg"
+                        alt="Schematic concept for the internal iMac monitor conversion"
+                        class="img-fluid conversion-modal-image mb-4">
+                    <div class="monitor-conversion-copy">
+                        <p class="lead"><strong>Launching in 2027:</strong> professional conversions of eligible
+                            27-inch iMacs into fully supported, high-end 5K monitors.</p>
+                        <p class="mb-0">The conversion retains the original 5K display and aluminum enclosure while
+                            integrating a modern power system, display driver, and updated I/O. Each monitor will be
+                            professionally assembled and tested. Supported iMac models and connection options will be
+                            confirmed ahead of launch.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary-apple" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+            colorSchemeMeta.setAttribute('content', isDark ? 'dark' : 'light');
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+            themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            themeToggle.querySelector('.theme-toggle-icon').textContent = isDark ? '☀' : '☾';
+            themeToggle.querySelector('.theme-toggle-label').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('appfel-theme', nextTheme);
+            applyTheme(nextTheme);
+        });
+
+        applyTheme(document.documentElement.dataset.theme || 'light');
+
         // Smooth scrolling for navigation links
         document.querySelectorAll('.side-nav-link[href^="#"], .side-nav-sublink[href^="#"], .smooth-scroll-link[href^="#"]').forEach(link => {
             link.addEventListener('click', function (e) {

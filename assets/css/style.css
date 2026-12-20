@@ -161,6 +161,10 @@
             color: var(--color-accent-green);
         }
 
+        .conversion-modal-title .green-accent {
+            color: #34c759;
+        }
+
         .navbar-toggler {
             border: none;
             padding: 0.25rem 0.5rem;
@@ -492,6 +496,23 @@
             color: white;
         }
 
+        .btn-conversion-green {
+            background-color: #34c759;
+            border: 1px solid #34c759;
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: var(--border-radius-small);
+            transition: all 0.2s ease;
+        }
+
+        .btn-conversion-green:hover,
+        .btn-conversion-green:focus {
+            background-color: #28a846;
+            border-color: #28a846;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
         .btn-secondary-apple {
             background-color: var(--color-background-offwhite);
             color: var(--color-text-primary);
@@ -548,6 +569,25 @@
         .modal-image {
             border-radius: var(--border-radius-small);
             margin-bottom: 1.5rem;
+        }
+
+        .conversion-modal-image {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            object-fit: contain;
+            background-color: #ffffff;
+            border-radius: var(--border-radius-small);
+        }
+
+        .monitor-conversion-copy {
+            padding: 1.25rem;
+            border-radius: var(--border-radius-small);
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)),
+                url("../images/conversion-imac-rear-io.jpeg");
+            background-position: center;
+            background-size: cover;
         }
 
         .modal-footer {
@@ -664,4 +704,163 @@
 
         .guide-card-danger .text-muted {
             color: var(--color-text-secondary) !important;
+        }
+
+        :root {
+            color-scheme: light;
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --color-text-primary: #f5f5f7;
+            --color-text-secondary: #b8b8be;
+            --color-accent-green: #72cf79;
+            --color-accent-yellow-dark: #f3cb73;
+            --color-accent-blue: #69aefc;
+            --color-background-main: #111214;
+            --color-background-offwhite: #1b1c20;
+            --color-border-subtle: #3a3b40;
+            --bs-body-color: #f5f5f7;
+            --bs-body-bg: #111214;
+            --bs-secondary-color: #b8b8be;
+            --bs-border-color: #3a3b40;
+            --bs-heading-color: #f5f5f7;
+            --bs-link-color: #8ab4f8;
+            --bs-link-hover-color: #b3d1ff;
+        }
+
+        :root[data-theme="dark"] .navbar {
+            background-color: rgba(25, 26, 30, 0.92) !important;
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+
+        :root[data-theme="dark"] .navbar-brand {
+            color: var(--color-text-primary);
+        }
+
+        :root[data-theme="dark"] .navbar-text,
+        :root[data-theme="dark"] .text-muted {
+            color: var(--color-text-secondary) !important;
+        }
+
+        :root[data-theme="dark"] .text-primary {
+            color: var(--color-accent-blue) !important;
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.45rem 0.75rem;
+            border: 1px solid var(--color-border-subtle);
+            border-radius: var(--border-radius-small);
+            background-color: transparent;
+            color: var(--color-text-primary);
+            font: inherit;
+            font-size: 0.9rem;
+            line-height: 1.25;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .theme-toggle:hover,
+        .theme-toggle:focus-visible {
+            background-color: var(--color-background-offwhite);
+            border-color: var(--color-text-secondary);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid var(--color-accent-blue);
+            outline-offset: 2px;
+        }
+
+        .theme-toggle-icon {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        :root[data-theme="dark"] .content-block--blue {
+            background-color: #17283a;
+        }
+
+        :root[data-theme="dark"] .content-block--green {
+            background-color: #17291e;
+        }
+
+        :root[data-theme="dark"] .content-block--grey {
+            background-color: #1a1b1f;
+        }
+
+        :root[data-theme="dark"] .guide-card {
+            background-color: #1b1c20;
+        }
+
+        :root[data-theme="dark"] .guide-card-warning,
+        :root[data-theme="dark"] .alert-warning-custom {
+            background-color: #302714;
+            border-color: #705b26;
+            color: var(--color-text-primary);
+        }
+
+        :root[data-theme="dark"] .alert-info-custom {
+            background-color: #14283b;
+            border-color: #285276;
+            color: var(--color-text-primary);
+        }
+
+        :root[data-theme="dark"] .guide-card-danger {
+            background-color: #291a1b;
+        }
+
+        :root[data-theme="dark"] .btn-secondary-apple:hover {
+            background-color: #2a2b30;
+            color: var(--color-text-primary);
+        }
+
+        :root[data-theme="dark"] .accordion-button::after {
+            filter: invert(1);
+        }
+
+        :root[data-theme="dark"] .modal-content,
+        :root[data-theme="dark"] .offcanvas {
+            background-color: var(--color-background-offwhite);
+            color: var(--color-text-primary);
+            border-color: var(--color-border-subtle);
+        }
+
+        :root[data-theme="dark"] .monitor-conversion-copy {
+            background-image:
+                linear-gradient(rgba(17, 18, 20, 0.8), rgba(17, 18, 20, 0.8)),
+                url("../images/conversion-imac-rear-io.jpeg");
+        }
+
+        :root[data-theme="dark"] .modal-header,
+        :root[data-theme="dark"] .modal-footer,
+        :root[data-theme="dark"] .offcanvas-header {
+            border-color: var(--color-border-subtle);
+        }
+
+        :root[data-theme="dark"] .btn-close:not(.btn-close-white) {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        :root[data-theme="dark"] footer {
+            background-color: var(--color-background-offwhite);
+        }
+
+        @media (max-width: 575.98px) {
+            .navbar > .container {
+                flex-wrap: nowrap;
+            }
+
+            .navbar-brand {
+                font-size: 1.3rem;
+                margin-right: 0.25rem;
+            }
+
+            .theme-toggle {
+                gap: 0.3rem;
+                padding: 0.4rem 0.45rem;
+            }
         }
