@@ -164,7 +164,7 @@
         }
 
         .conversion-modal-title .green-accent {
-            color: var(--color-conversion-green);
+            color: var(--color-accent-green);
         }
 
         .navbar-toggler {
@@ -780,24 +780,23 @@
         .theme-toggle {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 0.4rem;
-            padding: 0.45rem 0.75rem;
-            border: 1px solid var(--color-border-subtle);
-            border-radius: var(--border-radius-small);
-            background-color: transparent;
+            padding: 0.4rem 0.85rem;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 9999px;
+            background-color: #ffffff;
             color: var(--color-text-primary);
-            font: inherit;
-            font-size: 0.9rem;
-            line-height: 1.25;
+            font-family: inherit;
+            font-size: 0.8125rem;
+            font-weight: 600;
             white-space: nowrap;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
+            transition: all 0.2s ease;
         }
 
         .theme-toggle:hover,
         .theme-toggle:focus-visible {
-            background-color: var(--color-background-offwhite);
-            border-color: var(--color-text-secondary);
+            background-color: #f5f5f7;
+            border-color: rgba(0, 0, 0, 0.16);
         }
 
         .theme-toggle:focus-visible {
@@ -805,8 +804,19 @@
             outline-offset: 2px;
         }
 
+        :root[data-theme="dark"] .theme-toggle {
+            background-color: #161617;
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        :root[data-theme="dark"] .theme-toggle:hover,
+        :root[data-theme="dark"] .theme-toggle:focus-visible {
+            background-color: #1d1d1f;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
         .theme-toggle-icon {
-            font-size: 1rem;
+            font-size: 0.95rem;
             line-height: 1;
         }
 
